@@ -16,6 +16,12 @@ Natya puts crew calls, cast arrivals and scenes on one phone-friendly timeline. 
 
 ![Avengers demo cast with portraits and scene filters](05-cast.jpg)
 
+## Make your own version
+
+Choose **Edit a copy of the demo** on the homepage or in the Avengers roster. Each copy opens in a new local draft with 12 scenes and 41 scheduled performers. **Add from unlisted cast** moves another performer into the schedule. The original demo stays unchanged.
+
+For a blank sheet, choose **Create Call Sheet**, then **Add Scene**. Expand **Assign cast** and choose **Add cast to this scene**. Enter a name, character and call time, upload a portrait, then use **Edit Dialogues** to assign lines. **Preview cast grid** shows the searchable roster. Use **← Editor** to go back.
+
 ## Try it without signing in
 
 1. Choose **Create Call Sheet** on the homepage. **Open Saved Sheet** reopens a single draft or lists multiple drafts from this browser. **Explore Demo** opens the Avengers sample. Enter the date, location and general call. A production title is optional.
@@ -40,7 +46,7 @@ A local parser previews the rows immediately. For less structured notes, expand 
 
 Download [Natya-source.zip](Natya-source.zip) and extract it. Open a terminal in the extracted folder containing `package.json`. Use Node.js 24 and npm.
 
-The [Pages workflow](.github/workflows/static.yml) extracts the archive, runs the 62 tests and publishes the contents of `client/`. To work directly from the repository, extract the archive at the root. The workflow uses the unpacked files when it finds `package.json`.
+The [Pages workflow](.github/workflows/static.yml) extracts the archive, runs the 64 tests and publishes the contents of `client/`. To work directly from the repository, extract the archive at the root. The workflow uses the unpacked files when it finds `package.json`.
 
 ```sh
 npm ci
