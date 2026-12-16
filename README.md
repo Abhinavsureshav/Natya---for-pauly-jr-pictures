@@ -1,6 +1,6 @@
 # Natya | Film shoot call sheet
 
-[Open Natya](https://natya-lite-call-sheet.builtcoyote8.chatgpt.site/) · [Explore the Avengers demo](https://natya-lite-call-sheet.builtcoyote8.chatgpt.site/#avengers) · [Run locally](#run-and-test)
+[Live app on GitHub Pages](https://abhinavsureshav.github.io/Natya---for-pauly-jr-pictures/) · [Explore the Avengers demo](https://abhinavsureshav.github.io/Natya---for-pauly-jr-pictures/#avengers-cast) · [Download source](https://github.com/Abhinavsureshav/Natya---for-pauly-jr-pictures/raw/refs/heads/main/Natya-source.zip) · [Run locally](#run-and-test)
 
 Natya puts crew calls, cast arrivals and scenes on one phone-friendly timeline. A performer called at 5:45 AM can see their arrival before the 6:00 AM crew call, even if the scene was entered first. No account is required.
 
@@ -38,7 +38,9 @@ A local parser previews the rows immediately. For less structured notes, expand 
 
 ## Run and test
 
-Use Node.js 24 and npm.
+Download [Natya-source.zip](Natya-source.zip) and extract it. Open a terminal in the extracted folder containing `package.json`. Use Node.js 24 and npm.
+
+The [Pages workflow](.github/workflows/static.yml) extracts the archive, runs the 62 tests and publishes the contents of `client/`. To work directly from the repository, extract the archive at the root. The workflow uses the unpacked files when it finds `package.json`.
 
 ```sh
 npm ci
@@ -64,12 +66,12 @@ The core flow leaves out authentication, server storage and live collaboration. 
 
 ## Endgame and rehearsal
 
-[Open the 12-scene sample](https://natya-lite-call-sheet.builtcoyote8.chatgpt.site/#avengers). These scenes are for rehearsal. Select a scene to filter cast, schedule and PDF. Use **All scenes** to restore the full list. Share links contain the entire sheet.
+[Open the 12-scene sample](https://abhinavsureshav.github.io/Natya---for-pauly-jr-pictures/#avengers). These scenes are for rehearsal. Select a scene to filter cast, schedule and PDF. Use **All scenes** to restore the full list. Share links contain the entire sheet.
 
 ## Voice
 
-Choose a scene, open the rehearsal studio, then play a line or check several to hear them in script order. The single Play button uses Sarvam Bulbul v3 on the hosted site. Select lines with the checkboxes or leave them unchecked to play all visible lines. Only uncached lines are sent after confirmation. Matching WAVs are reused from browser storage until cleared or evicted. Browser voice remains available in Playback settings. Speaker names and acting notes are excluded from the spoken text. Ask Natya can answer questions locally about a character’s schedule.
+Choose a scene, open the rehearsal studio, then play a line or check several to hear them in script order. The single Play button uses Sarvam Bulbul v3 on the [Worker-hosted version](https://natya-lite-call-sheet.builtcoyote8.chatgpt.site/). Select lines with the checkboxes or leave them unchecked to play all visible lines. Only uncached lines are sent after confirmation. Matching WAVs are reused from browser storage until cleared or evicted. Browser voice remains available in Playback settings. Speaker names and acting notes are excluded from the spoken text. Ask Natya can answer questions locally about a character’s schedule.
 
 GitHub Pages serves the static app. Use Browser voice in Playback settings there. Server speech requires a separate deployment. The hosted Worker needs a server secret named `SARVAM_API_KEY` and a D1 binding named `DB` with the included migration. No key is needed for tests. Do not add credentials to Vite variables. Each attempted synthesis reserves one request and its UTF-16 character count before the provider call. The shared limits are 500 characters per request, 30 requests or 3,000 characters per UTC day, and 30,000 characters total. Failed attempts still count. The database stores aggregate counts only.
 
-[Cast portrait sources](PORTRAITS.md)
+Cast portrait credits are included in `PORTRAITS.md` inside the source archive.
